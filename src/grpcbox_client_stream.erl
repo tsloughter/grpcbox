@@ -138,7 +138,7 @@ on_receive_headers(H, State=#{resp_headers := _,
                               ctx := Ctx,
                               stream_id := StreamId,
                               client_pid := Pid}) ->
-    Status = proplists:get_value(<<"grpc-status">>, H, undefined),
+    Status = proplists:get_value(<<"grpc-status">>, H, ?GRPC_STATUS_UNKNOWN),
     Message = proplists:get_value(<<"grpc-message">>, H, undefined),
     Metadata = grpcbox_utils:headers_to_metadata(H),
     Pid ! {trailers, StreamId, {Status, Message, Metadata}},
